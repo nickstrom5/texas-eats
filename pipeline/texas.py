@@ -123,6 +123,11 @@ F = F[F.active].reset_index(drop=True)
 stale = F.jur.eq("liq") & F.expires.notna() & (F.expires.astype(str) < "2025-10-19")
 print("stale liquor licenses ignored (expired a year or more before the list):", int(stale.sum()))
 F = F[~stale].reset_index(drop=True)
+# Austin marks a permit out of business with an "OOB" name prefix ("OOB - ", "OOB- ", "oob - ", "OOB - PF - ", ...): such a permit is not
+# a current record (Nick 2026-12-04 "Yes, leave out"). No place is made from it, and it gives no place a result, visits or a tier.
+OOB_LICS = set(official.austin_oob_lics())
+print("Austin out-of-business (OOB) permits left out:", int(F.lic.isin(OOB_LICS).sum()), "active of", len(OOB_LICS))
+F = F[~F.lic.isin(OOB_LICS)].reset_index(drop=True)
 # Town, neighborhood and company words prove nothing about a name: Madame Ushi's licensee "7908 ASPEN LLC" isn't Jus Aspen, and
 # "LB CHERRY CREEK LLC" (Le Bilboquet) isn't Tony P's Cherry Creek. Names are compared on what's left.
 NEIGHBORHOODS = set("""DOWNTOWN UPTOWN MIDTOWN MONTROSE HEIGHTS DEEP ELLUM BISHOP ARTS LOWER GREENVILLE KNOX HENDERSON GALLERIA RIVER OAKS
@@ -341,7 +346,7 @@ o = o[keep].reset_index(drop=True)
 # ---------------------------------------------------------------- duplicate listings of one place
 o["biz"] = o.off.map(lambda j: F.biz.iat[int(j)] if j == j else np.nan)
 o["rank"] = o.official.astype(int) * 8 + o.in21.astype(int) * 4 + o.src.isin(GOOD_SOURCES).astype(int) * 2 + o.confidence.fillna(0)
-o = o.sort_values("rank", ascending=False).reset_index(drop=True)
+o = o.sort_values("rank", ascending=False, kind="stable").reset_index(drop=True)   # stable: ties keep listing order (an unstable sort swapped co-branded stores when Austin OOB rows left, 2026-12-04)
 cell, drop = {}, set()
 for i, r in o.iterrows():
     key = (round(r.lat / 0.001), round(r.lon / 0.0013))
@@ -1239,6 +1244,7 @@ INS = pd.concat([official.austin_inspections().assign(jur="aus"), official.elpas
                  official.arlington_inspections().assign(jur="arl")], ignore_index=True)
 # a score, or (Arlington) a closure or reopening with no score: those stay in the history in the city's words, never as a score
 INS = INS[INS.d.notna() & (INS.score.notna() | INS.result.isin([official.ARL_CLOSED, official.ARL_REOPENED]))]
+INS = INS[~INS.lic.isin(OOB_LICS)]
 INS_BY = {b_: g for b_, g in INS.groupby("lic", sort=False)}
 
 

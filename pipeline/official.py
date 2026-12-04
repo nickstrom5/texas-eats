@@ -190,6 +190,20 @@ def load_austin():
     return pd.DataFrame(rows)
 
 
+OOB_NAME = re.compile(r"^\s*oob\b|\s-\s*oob\s*$", re.I)   # "OOB - Name", "OOB- Name", "Name - OOB"
+
+
+def austin_oob_lics(path=None):
+    """Austin facilities whose latest record's name carries the city's out-of-business mark ("OOB - ", "OOB- ", "oob - ",
+    "OOB - PF - ", ...): not current permits (Nick 2026-12-04). Keyed like load_austin and austin_inspections ("AUS-<facility_id>")."""
+    latest = {}
+    for r in json.load(open(path or f"{OFF}/austin_inspections.json")):
+        k = str(r.get("facility_id"))
+        if k not in latest or (r.get("inspection_date") or "") >= (latest[k].get("inspection_date") or ""):
+            latest[k] = r
+    return sorted("AUS-" + k for k, r in latest.items() if OOB_NAME.search(r.get("restaurant_name") or ""))
+
+
 def load_elpaso():
     d = pd.read_csv(f"{OFF}/elpaso_scores.csv", dtype=str)
     d["d"] = pd.to_datetime(d.Date, format="%m/%d/%Y").dt.strftime("%Y-%m-%d")

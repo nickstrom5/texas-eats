@@ -59,6 +59,9 @@ Products (same three as every state):
 - A place with a bar permit and a food-service permit shows the food service (`official.place_permits`/`pick_inspections`; Nick
   2026-12-03, family-wide). Tests: `cd pipeline && ../.venv/bin/python -m unittest test_inspections`.
 - texas.py's one-license-per-business pick sorts with `kind="stable"`: an unstable sort swapped ~90 TABC picks when an unrelated list changed.
+- Austin's out-of-business permits ("OOB - Name", "OOB- ", "Name - OOB": `official.austin_oob_lics`) are left out of F and the
+  inspections (Nick 2026-12-04 "Yes, leave out"; listings kept only by one leave, "Yes, they leave"). The duplicate-listing sort
+  is stable too (an unstable one swapped co-branded stores when rows left).
 - `off` indexes texas.py's filtered F (active, not stale), not official.pkl: read it there, not from the pickle.
 
 ## Rebuild

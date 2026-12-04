@@ -163,3 +163,22 @@ class ArlingtonInspections(unittest.TestCase):
         self.assertFalse(st(("VERDE SALAD CO", None, "6450 N DESERT BLVD STE G104"), ("VERDE SALAD CO", None, "6450 N DESERT BLVD STE G110")))
         self.assertTrue(st(("VERDE SALAD CO", None, "6450 N DESERT BLVD STE G104"), ("VERDE SALAD CO", None, "6450 N DESERT BLVD STE. G-104")))
 
+
+class AustinOutOfBusiness(unittest.TestCase):
+    def test_oob_permits_are_marked_by_their_latest_name(self):
+        rows = [{"facility_id": 1, "restaurant_name": "Burger King", "inspection_date": "2025-01-02"},
+                {"facility_id": 1, "restaurant_name": "OOB - Burger King", "inspection_date": "2025-09-16"},
+                {"facility_id": 2, "restaurant_name": "OOB- Hondu-Mex Taqueria", "inspection_date": "2026-03-26"},
+                {"facility_id": 3, "restaurant_name": "oob - PF - LaQuinta Inn", "inspection_date": "2025-04-08"},
+                {"facility_id": 4, "restaurant_name": "Oobleck Cafe", "inspection_date": "2026-01-01"},
+                {"facility_id": 5, "restaurant_name": "OOB - Old Name", "inspection_date": "2025-01-01"},
+                {"facility_id": 5, "restaurant_name": "New Name", "inspection_date": "2026-01-01"},
+                {"facility_id": 6, "restaurant_name": "Bertha Sadler Means YWLA - OOB", "inspection_date": "2025-12-08"},
+                {"facility_id": 7, "restaurant_name": "Oob Snack - Bar", "inspection_date": "2025-12-08"}]
+        fd, path = tempfile.mkstemp(suffix=".json")
+        with os.fdopen(fd, "w") as f:
+            json.dump(rows, f)
+        try:
+            self.assertEqual(official.austin_oob_lics(path), ["AUS-1", "AUS-2", "AUS-3", "AUS-6", "AUS-7"])
+        finally:
+            os.remove(path)
