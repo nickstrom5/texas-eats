@@ -1,45 +1,45 @@
 {
  "schema": 1,
- "version": "2026-11-15.1",
- "records_through": "2026-11-15",
- "published": "2026-11-15T11:14:52Z",
+ "version": "2026-12-03.3",
+ "records_through": "2026-12-03",
+ "published": "2026-12-03T20:43:44Z",
  "min_app_build": 1,
  "files": {
   "detail-austin-central-texas": {
-   "path": "detail-austin-central-texas-43553a0d3fe2.json",
-   "sha256": "43553a0d3fe2eec147179355990eb038f5d39467d1b1b8946acfe66749a0915e",
-   "bytes": 1233401,
-   "rows": 10226
+   "path": "detail-austin-central-texas-9e184cd05df6.json",
+   "sha256": "9e184cd05df69fad4b2dc27c88125519fe512d7f3fabc68f373d6daac9102655",
+   "bytes": 1234231,
+   "rows": 10227
   },
   "detail-coastal-bend": {
-   "path": "detail-coastal-bend-778fe76ebd0e.json",
-   "sha256": "778fe76ebd0e5f45bd9078eac127c0e914066f7b3e7e1d155876db79b7be3440",
+   "path": "detail-coastal-bend-9e6fe5f1035e.json",
+   "sha256": "9e6fe5f1035e9e05a50ddf25fb8e30663707d70dd96c0728e7445f413aeb7d56",
    "bytes": 202987,
    "rows": 2276
   },
   "detail-dallas-fort-worth": {
-   "path": "detail-dallas-fort-worth-8c7380514464.json",
-   "sha256": "8c73805144643e3772104c36d685300d9ac2609f9856bec9d4d0593dbd48d7c4",
-   "bytes": 2332671,
-   "rows": 24838
+   "path": "detail-dallas-fort-worth-bc4472aa497c.json",
+   "sha256": "bc4472aa497cc0aa5579323233a9538f7e54dedb16c39cb28c3842cab50fd3b3",
+   "bytes": 2349367,
+   "rows": 24808
   },
   "detail-east-texas": {
-   "path": "detail-east-texas-578ee82a117b.json",
-   "sha256": "578ee82a117bc87dc2a8658f51057a4579d8766a27f963846462266ce9523ead",
+   "path": "detail-east-texas-d1f3ac620301.json",
+   "sha256": "d1f3ac620301c7124f62762efebd597fd7bf8f6dd6028ffcdfaf5216d418f67a",
    "bytes": 254131,
    "rows": 3004
   },
   "detail-el-paso-west-texas": {
-   "path": "detail-el-paso-west-texas-433fdad2ee5c.json",
-   "sha256": "433fdad2ee5ce83f7cd2f99d8b380f8622147ec4993f33be940ec41b4071fb68",
-   "bytes": 652758,
-   "rows": 4419
+   "path": "detail-el-paso-west-texas-a2d46efd0b28.json",
+   "sha256": "a2d46efd0b287d02a842628d76dad89540f9df7be6e0863dd6a84e7ff34817b9",
+   "bytes": 651511,
+   "rows": 4418
   },
   "detail-houston-gulf-coast": {
-   "path": "detail-houston-gulf-coast-f70f0696ae71.json",
-   "sha256": "f70f0696ae71b7602b683cec3f93267350e12a464f3c23998a7366f849e7ad75",
-   "bytes": 2037531,
-   "rows": 22292
+   "path": "detail-houston-gulf-coast-ea6a6f579297.json",
+   "sha256": "ea6a6f5792973f7bdc087de0eb78417473b79022ba458cd41f1512f92373bead",
+   "bytes": 2037846,
+   "rows": 22291
   },
   "detail-other": {
    "path": "detail-other-b7961d911853.json",
@@ -48,49 +48,50 @@
    "rows": 1
   },
   "detail-panhandle-plains": {
-   "path": "detail-panhandle-plains-0af0e3b2fb24.json",
-   "sha256": "0af0e3b2fb24e106383c35a17625c612d5e2cf54f65d9084d9032433c092f393",
-   "bytes": 233263,
+   "path": "detail-panhandle-plains-0068d37e89d8.json",
+   "sha256": "0068d37e89d88ddd2713381a4faf933bf4ebd1a7ac30a166867619341c19dc7d",
+   "bytes": 233241,
    "rows": 2749
   },
   "detail-rio-grande-valley-border": {
-   "path": "detail-rio-grande-valley-border-92a2b6aa91b2.json",
-   "sha256": "92a2b6aa91b2c773594b4dd83a4217cb0ece5c1c7dcbcb0cd13f64896d209683",
+   "path": "detail-rio-grande-valley-border-459e3b540541.json",
+   "sha256": "459e3b540541fd0a53ae25720954e6a0b0afd216d5fc06d6e6658853725dc053",
    "bytes": 375500,
    "rows": 4882
   },
   "detail-san-antonio-hill-country": {
-   "path": "detail-san-antonio-hill-country-90bc557f4611.json",
-   "sha256": "90bc557f461184c3fb21c941d5f78f7b528acb8bba18d520dfeab5350ccbc0f7",
-   "bytes": 771896,
-   "rows": 8586
+   "path": "detail-san-antonio-hill-country-6befd322ed61.json",
+   "sha256": "6befd322ed6129bb0a63bf3a1e8314f280a8fff1208332441e22e85f3cb576e6",
+   "bytes": 771633,
+   "rows": 8585
   },
   "places": {
-   "path": "places-b2655f4d19a2.json",
-   "sha256": "b2655f4d19a2ea6261ce7d17db5889a3ef118180bbd77d62740e3208ded606df",
-   "bytes": 14353687,
-   "rows": 84372
+   "path": "places-30bdfb9f2fb3.json",
+   "sha256": "30bdfb9f2fb3231007d413a6ede3ac629970cf3f7d85509bdfbe46d04d4dc178",
+   "bytes": 14346719,
+   "rows": 84322
   }
  },
  "counts": {
-  "places": 84372,
+  "places": 84322,
   "files": 11,
-  "bytes": 22447965,
-  "restaurants": 78608
+  "bytes": 22457306,
+  "restaurants": 78587
  },
  "previous": {
-  "version": "2026-11-03.2",
+  "version": "2026-12-03.2",
   "files": {
-   "detail-austin-central-texas": "detail-austin-central-texas-cf9984b29bef.json",
-   "detail-coastal-bend": "detail-coastal-bend-2d31f4ff869b.json",
-   "detail-dallas-fort-worth": "detail-dallas-fort-worth-7d6cc3092f6c.json",
-   "detail-east-texas": "detail-east-texas-9e078d513226.json",
-   "detail-el-paso-west-texas": "detail-el-paso-west-texas-b0872246e58c.json",
-   "detail-houston-gulf-coast": "detail-houston-gulf-coast-ba08533ac994.json",
-   "detail-panhandle-plains": "detail-panhandle-plains-eb37171b6288.json",
-   "detail-rio-grande-valley-border": "detail-rio-grande-valley-border-dd4ac7481bb3.json",
-   "detail-san-antonio-hill-country": "detail-san-antonio-hill-country-f469a43f6c87.json",
-   "places": "places-82866fd8c6c4.json"
+   "detail-austin-central-texas": "detail-austin-central-texas-9e184cd05df6.json",
+   "detail-coastal-bend": "detail-coastal-bend-9e6fe5f1035e.json",
+   "detail-dallas-fort-worth": "detail-dallas-fort-worth-9c64b62d75a0.json",
+   "detail-east-texas": "detail-east-texas-d1f3ac620301.json",
+   "detail-el-paso-west-texas": "detail-el-paso-west-texas-a2d46efd0b28.json",
+   "detail-houston-gulf-coast": "detail-houston-gulf-coast-ea6a6f579297.json",
+   "detail-other": "detail-other-b7961d911853.json",
+   "detail-panhandle-plains": "detail-panhandle-plains-0068d37e89d8.json",
+   "detail-rio-grande-valley-border": "detail-rio-grande-valley-border-459e3b540541.json",
+   "detail-san-antonio-hill-country": "detail-san-antonio-hill-country-6befd322ed61.json",
+   "places": "places-6e902808d073.json"
   }
  }
 }

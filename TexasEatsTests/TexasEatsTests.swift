@@ -33,7 +33,7 @@ final class TexasEatsTests: XCTestCase {
         let austin = """
         {"a":{"lic":[["102747882","Wine and Beer Retailer's Permit",null]],"ph":"(512) 653-1187","w":"franklinbbq.com","aln":12,
               "in":{"n":3,"h":[["2025-05-21",0,91,1],["2024-11-19",1,86,1]]}},
-         "c":{"w":"javascript:alert(1)","in":{"n":1,"h":[["2026-03-02",1,84,1]]}}}
+         "c":{"w":"javascript:alert(1)","in":{"n":1,"h":[["2026-09-23",null,null,1],["2026-03-02",1,84,1]]}}}
         """
         let elpaso = """
         {"d":{"in":{"n":2,"h":[["2026-02-11",4,65,1],["2025-08-01",3,88,1]]}}}
@@ -100,6 +100,7 @@ final class TexasEatsTests: XCTestCase {
         XCTAssertEqual(v?.inspection?.h.count, 2)
         let wb = await m.detail(for: m.place(id: "c")!)
         XCTAssertNil(wb?.website, "a javascript: link never becomes a website button")
+        XCTAssertEqual(wb?.inspection?.h.map(\.score), [nil, 84], "an Arlington reopening has no score, never a 0")
         XCTAssertEqual(AppModel.regionSlug("Dallas–Fort Worth"), "dallas-fort-worth")
         XCTAssertEqual(AppModel.regionSlug("Austin & Central Texas"), "austin-central-texas")
         let missing = await m.detail(for: m.place(id: "h")!)

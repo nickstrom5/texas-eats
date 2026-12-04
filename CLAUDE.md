@@ -52,6 +52,15 @@ Products (same three as every state):
 - guide.michelin.com answers curl with a 202 bot challenge: never retried. The Texas list was read with Claude's web fetcher
   (robots allows it) into `data/research/michelin.json` (149: 19 one-star, 46 Bib, 84 Recommended; addresses read from each restaurant page 2026-10-20).
 
+## Inspection lessons (2026-12)
+- Arlington has no establishment id: `official.arl_key` = name + address + permit type, the latest *scored* inspection shown; a
+  closure's 0 is never a score (closures/reopenings stay in the history in the city's words, band and score null). After changing
+  keys, rerun geocode_official, geocode_census and calibrate before texas.py (official.pkl holds the keys).
+- A place with a bar permit and a food-service permit shows the food service (`official.place_permits`/`pick_inspections`; Nick
+  2026-12-03, family-wide). Tests: `cd pipeline && ../.venv/bin/python -m unittest test_inspections`.
+- texas.py's one-license-per-business pick sorts with `kind="stable"`: an unstable sort swapped ~90 TABC picks when an unrelated list changed.
+- `off` indexes texas.py's filtered F (active, not stale), not official.pkl: read it there, not from the pickle.
+
 ## Rebuild
 ```bash
 .venv/bin/python pipeline/fetch_overture.py && .venv/bin/python pipeline/fetch_extras.py   # Overture places, outlines, address points

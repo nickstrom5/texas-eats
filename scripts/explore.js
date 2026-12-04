@@ -38,7 +38,7 @@
     "https://foodscores.elpasotexas.gov/", "https://opendata.arlingtontx.gov/datasets/food-establishments"];
   const INS_SCALE = ["Scores are out of 100 under the Texas Food Establishment Rules; higher is better. Austin's own bands: Green 90–100, Yellow 70–89, Red under 70.",
     "Scores are out of 100; higher is better. El Paso: 70 or above is passing, and 60 or below starts a closure. The city calls these scores a summary; full reports are by open-records request.",
-    "Scores are out of 100; higher is better. Arlington's letter grades: A 91–100, B 81–90, C 71–80, F under 70. Arlington publishes the latest inspection only."];
+    "Scores are out of 100; higher is better. Arlington's letter grades: A 91–100, B 81–90, C 71–80, F under 70. A closure and a reopening are shown in the city's words (“Closed by COA”, “Reopened by COA”), with no score."];
   const money = (k) => (k >= 1000 ? `$${(k / 1000).toFixed(1)}M` : `$${k}K`);
 
   // ---------------------------------------------------------------- search (a port of TexasEats/Models/Search.swift)
@@ -321,7 +321,7 @@
     const i = d.in && typeof d.in === "object" ? d.in : {};
     const hist = Array.isArray(i.h) ? i.h.filter(Array.isArray) : [];
     let h = `<p class="ex-result"><span class="ex-res ex-res-${resCls(p.ib)}">${esc(INS_CITY[j])} · ${esc(bandOf(p.ib))}</span> ${esc(p.isc)}/100 · latest inspection ${esc(fmtDate(p.idt))}</p>`;
-    if (hist.length) h += `<ul>${hist.map((v) => `<li>${esc(fmtDate(v[0]))} · ${esc(vtype(v[3]))} · ${esc(v[2])}/100 · ${esc(bandOf(v[1]))}</li>`).join("")}</ul>`;
+    if (hist.length) h += `<ul>${hist.map((v) => `<li>${esc(fmtDate(v[0]))} · ${esc(vtype(v[3]))}${num(v[2]) != null ? ` · ${esc(v[2])}/100 · ${esc(bandOf(v[1]))}` : ""}</li>`).join("")}</ul>`;
     if (num(i.n) != null && i.n > hist.length) h += `<p class="ex-fine">The latest ${esc(hist.length)} of ${esc(i.n)} inspections in the last three years.</p>`;
     h += `<p class="ex-fine">${esc(INS_SCALE[j])} Shown as ${esc(INS_CITY[j])} published it. ${esc(NO_GRADE)} One inspection is a snapshot of one day. Records through ${esc(fmtDate((META.through || {})[INS_KEY[j]]))}.</p>`;
     h += `<p><a href="${esc(INS_URL[j])}" rel="noopener" target="_blank">${esc(INS_CITY[j])}'s inspection records</a></p>`;

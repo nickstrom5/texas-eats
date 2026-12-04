@@ -98,7 +98,7 @@ enum InspectionCity: Int, Hashable, CaseIterable {
         switch self {
         case .austin: "Scores are out of 100 under the Texas Food Establishment Rules; higher is better. Austin's own bands: Green 90–100, Yellow 70–89, Red under 70."
         case .elPaso: "Scores are out of 100; higher is better. El Paso: 70 or above is passing, and 60 or below starts a closure. The city calls these scores a summary; full reports are by open-records request."
-        case .arlington: "Scores are out of 100; higher is better. Arlington's letter grades: A 91–100, B 81–90, C 71–80, F under 70. Arlington publishes the latest inspection only."
+        case .arlington: "Scores are out of 100; higher is better. Arlington's letter grades: A 91–100, B 81–90, C 71–80, F under 70. A closure and a reopening are shown in the city's words (\"Closed by COA\", \"Reopened by COA\"), with no score."
         }
     }
     /// a page that opens and shows the city's own records (checked with curl)
@@ -141,25 +141,26 @@ struct InspectionRecord: Hashable {
     init(city: InspectionCity, band: Int, score: Int, d: String) { self.city = city; self.band = band; self.score = score; self.d = d }
 }
 
-/// One inspection: [date, band index, score, inspection type index].
+/// One inspection: [date, band index, score, inspection type index]. Band and score are null for an Arlington closure or reopening
+/// with no score ("Closed by COA", "Reopened by COA"): shown in the city's words, never as a 0.
 struct InspectionVisit: Decodable, Hashable {
     let d: String
-    let band: Int
-    let score: Int
+    let band: Int?
+    let score: Int?
     let t: Int
 
     init(from decoder: Decoder) throws {
         var c = try decoder.unkeyedContainer()
         d = try c.decode(String.self)
-        band = try c.decode(Int.self)
-        score = try c.decode(Int.self)
+        band = try c.decodeIfPresent(Int.self)
+        score = try c.decodeIfPresent(Int.self)
         t = try c.decode(Int.self)
     }
 }
 
 /// The place's inspection history (detail file), latest first.
 struct InspectionDetail: Decodable, Hashable {
-    let n: Int                // inspections in the last 3 years (Arlington: 1, its open data has the latest only)
+    let n: Int                // scored inspections in the last 3 years
     let h: [InspectionVisit]
 }
 

@@ -195,11 +195,13 @@ struct PlaceDetailView: View {
                         Text(DayFormat.text(v.d) ?? v.d).font(.subheadline).monospacedDigit().foregroundStyle(Theme.ink2)
                         Text(model.visitType(v.t)).font(.subheadline).foregroundStyle(Theme.muted)
                         Spacer(minLength: 8)
-                        Text("\(v.score)/100 · \(model.band(v.band).label)").font(.subheadline.weight(.semibold)).monospacedDigit().foregroundStyle(Theme.ink)
+                        if let sc = v.score, let b = v.band {
+                            Text("\(sc)/100 · \(model.band(b).label)").font(.subheadline.weight(.semibold)).monospacedDigit().foregroundStyle(Theme.ink)
+                        }
                     }
                 }
-                if let x = detail?.inspection, x.n > x.h.count {
-                    Text("The latest \(x.h.count) of \(x.n) inspections in the last three years.").font(.caption).foregroundStyle(Theme.muted)
+                if let x = detail?.inspection, case let shown = x.h.filter({ $0.score != nil }).count, x.n > shown {
+                    Text("The latest \(shown) of \(x.n) inspections in the last three years.").font(.caption).foregroundStyle(Theme.muted)
                 }
                 Text(i.city.scale + " Shown as \(i.city.name) published it; Texas has no statewide grade and this app computes none. One inspection is a snapshot of one day. Records through \(DayFormat.text(model.inspectionsThrough[i.city.key]) ?? "").")
                     .font(.caption).foregroundStyle(Theme.muted)

@@ -410,7 +410,9 @@ found = set(o.biz.dropna())
 eligible = set(F.biz[lic_food])
 add = F[F.biz.isin(eligible) & ~F.biz.isin(found) & F.lat.notna()].copy()
 add["pri"] = add.jur.map({"aus": 0, "elp": 0, "arl": 0, "liq": 1}) * 10 + add.kind.map({"restaurant": 0, "bar": 1, "brewery": 2, "food": 3}).fillna(5)
-add = add.sort_values("pri").drop_duplicates("biz")
+# a stable sort: among a business's equally ranked licenses the first in the official list wins. The default sort broke ties by the
+# frame's layout, so 2026-12-01's smaller Arlington list swapped which license stood for 70-odd unrelated TABC businesses
+add = add.sort_values("pri", kind="stable").drop_duplicates("biz")
 print("licensed restaurants/bars not in the map listings:", len(add), add.jur.value_counts().to_dict())
 rows = []
 for _, f in add.iterrows():
@@ -1235,7 +1237,8 @@ print("tags:", {t_: int(o["t_" + t_].sum()) for t_ in ("bbq", "texmex", "taqueri
 # portal). Arlington: the latest score and the city's letter grade (A 91-100, B 81-90, C 71-80, F under 70, per the city).
 INS = pd.concat([official.austin_inspections().assign(jur="aus"), official.elpaso_inspections().assign(jur="elp"),
                  official.arlington_inspections().assign(jur="arl")], ignore_index=True)
-INS = INS[INS.score.notna() & INS.d.notna()]
+# a score, or (Arlington) a closure or reopening with no score: those stay in the history in the city's words, never as a score
+INS = INS[INS.d.notna() & (INS.score.notna() | INS.result.isin([official.ARL_CLOSED, official.ARL_REOPENED]))]
 INS_BY = {b_: g for b_, g in INS.groupby("lic", sort=False)}
 
 
@@ -1253,7 +1256,7 @@ INS_COUNTY = {"aus": {"Travis County", "Williamson County", "Hays County"}, "elp
 F_keys = dict(zip(F.lic, F["keys"]))
 cols_i = ["in_res", "in_pts", "in_date", "in_type", "in_n", "in_rr", "in_cl", "in_hist", "in_items", "in_jur"]
 recs = []
-F_kind = dict(zip(F.lic, F.kind)); F_num = dict(zip(F.lic, F.num)); F_jur = dict(zip(F.lic, F.jur))
+F_kind = dict(zip(F.lic, F.kind)); F_about = dict(zip(F.lic, zip(F.name, F.ltype, F.addr))); F_num = dict(zip(F.lic, F.num)); F_jur = dict(zip(F.lic, F.jur))
 for off_, b, k, cty, st_ in zip(o.off, o.biz, o.k, o.county, o.street):
     if not any(cty in v for v in INS_COUNTY.values()):
         recs.append([None] * len(cols_i)); continue
@@ -1265,22 +1268,19 @@ for off_, b, k, cty, st_ in zip(o.off, o.biz, o.k, o.county, o.street):
         return cty in INS_COUNTY.get(F_jur.get(x), ()) and any(agree(k or "", kk, 85) or (bool(pnums) and jn in pnums and shared_word(k or "", kk))
                                                               for kk in F_keys.get(x, []))
     ok_ = lambda x: isinstance(x, str) and F_jur.get(x) in INS_COUNTY and F_kind.get(x) != "other" and agrees(x)
-    cand = [own] if ok_(own) else []
-    if not cand and b == b:
-        cand = [x for x in F.lic[F.biz == b] if ok_(x)]
-    g = None
-    for x in cand:
-        h = INS_BY.get(x)
-        if h is not None and (g is None or len(h) > len(g)):
-            g = h
+    cand = official.place_permits(own if ok_(own) else None,
+                                  lambda: [x for x in F.lic[F.biz == b] if ok_(x)] if b == b else [], F_kind, INS_BY, F_about)
+    g = official.pick_inspections(cand, F_kind, INS_BY)
     if g is None:
         recs.append([None] * len(cols_i)); continue
-    last = g.iloc[-1]
+    last = official.latest_scored(g)
     j_ = last.jur
-    bands = [band(j_, r_.score, r_.band) for r_ in g.itertuples()]
-    recs.append([bands[-1], int(round(last.score)), last.d, last.typ, len(g), int(sum(b_ in LOW for b_ in bands)),
-                 int(sum("Closed" in str(getattr(r_, "result", "") or "") for r_ in g.itertuples())),
-                 [[r_.d, b_, int(round(r_.score)), r_.typ] for r_, b_ in zip(g.itertuples(), bands)][::-1], None, j_])
+    bands = [band(j_, r_.score, r_.band) if r_.score == r_.score else None for r_ in g.itertuples()]
+    recs.append([band(j_, last.score, last.band), int(round(last.score)), last.d, last.typ, int(g.score.notna().sum()),
+                 int(sum(b_ in LOW for b_ in bands)),
+                 int(sum(str(getattr(r_, "result", "") or "") == official.ARL_CLOSED for r_ in g.itertuples())),
+                 [[r_.d, b_, int(round(r_.score)) if r_.score == r_.score else None, r_.typ] for r_, b_ in zip(g.itertuples(), bands)][::-1],
+                 None, j_])
 o[cols_i] = pd.DataFrame(recs, index=o.index, columns=cols_i)
 INS_THROUGH = {j_: INS.d[INS.jur == j_].max() for j_ in ("aus", "elp", "arl")}
 print("places with city inspection scores:", o.in_jur.value_counts().to_dict(), "| latest band:", o.in_res.value_counts().to_dict(),
@@ -1597,7 +1597,7 @@ if APP:
         if isinstance(x.in_res, str):
             # core: [city, band, score, date] of the latest inspection; detail: the history, latest first
             p["in"] = [INSJ.index(x.in_jur), RES.index(x.in_res), int(x.in_pts), x.in_date]
-            dt_["in"] = {"n": int(x.in_n), "h": [[d, RES.index(b_), int(sc), ITYPES.index(t_)] for d, b_, sc, t_ in x.in_hist[:8]]}
+            dt_["in"] = {"n": int(x.in_n), "h": [[d, RES.index(b_) if b_ else None, sc, ITYPES.index(t_)] for d, b_, sc, t_ in x.in_hist[:8]]}
         if p["la"] != p["la"] or p["lo"] != p["lo"]:
             nan_keys["no coordinates (skipped)"] += 1
             continue

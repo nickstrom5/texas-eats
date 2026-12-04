@@ -12,7 +12,7 @@ Sources (see playbook/12-sources.md):
 load() returns: jur, lic (our id), name, keys (name keys), addr, city, zip, num, street, lat, lon, kind, active.
 kind: restaurant | bar | brewery | retail | venue | food | other.
 """
-import os, re, json
+import os, re, json, hashlib
 import numpy as np, pandas as pd
 from common import norm_name, RAW, name_sim, _stems, GENERIC, canon_city
 
@@ -208,12 +208,35 @@ ARL_KIND = {"Full Service Restaurant": "restaurant", "Fast Food": "restaurant", 
             "Coffee Shop": "food", "Kiosk": "food", "Convenience Store": "retail", "Grocery": "retail", "Meat Market": "retail"}
 
 
-def load_arlington():
+def arl_key(r):
+    """Arlington publishes one row per inspection, with no establishment id: an establishment is its name and permit type at its
+    address.
+    Keying each row by its OBJECTID made every inspection its own place, and a place kept whichever one it matched (QA 2026-11-22:
+    321 of 1,125 Arlington places showed an older inspection than the city's latest)."""
+    name = " ".join((r.get("FacilityName") or "").upper().split())
+    addr = " ".join((r.get("PropertyAddress") or "").upper().split())
+    # each permit at an address is inspected on its own: Abram Meat Market's Meat Market, Grocery, Retail Bakery and Fast Food
+    typ = " ".join((r.get("EstablishmentType") or "").upper().split())
+    return "ARL-" + hashlib.md5(f"{name}|{addr}|{typ}".encode()).hexdigest()[:12]
+
+
+def _arl_date(r):
+    dt = pd.to_datetime(r.get("InspectionDateText"), format="%m/%d/%Y", errors="coerce")
+    return dt.strftime("%Y-%m-%d") if dt == dt else ""
+
+
+def load_arlington(path=None):
+    """One row per establishment (name + address), from its latest record."""
+    latest = {}
+    for r in json.load(open(path or f"{OFF}/arlington_food.json")):
+        k = arl_key(r)
+        if k not in latest or (_arl_date(r), r["OBJECTID"]) > (_arl_date(latest[k]), latest[k]["OBJECTID"]):
+            latest[k] = r
     rows = []
-    for r in json.load(open(f"{OFF}/arlington_food.json")):
+    for k, r in latest.items():
         street = re.split(r",|\s+(?:STE|SUITE|#)\b", r["PropertyAddress"] or "", flags=re.I)[0].strip()
         kind = ARL_KIND.get(r["EstablishmentType"], "other")
-        rows.append(_row("arl", "ARL-" + str(r["OBJECTID"]), r["FacilityName"], street, "Arlington", "", r.get("lat") or np.nan,
+        rows.append(_row("arl", k, r["FacilityName"], street, "Arlington", "", r.get("lat") or np.nan,
                          r.get("lon") or np.nan, kind, ltype=r["EstablishmentType"]))
     return pd.DataFrame(rows)
 
@@ -237,7 +260,10 @@ def load():
                 ka, kb = df.at[a, "keys"], df.at[b, "keys"]
                 if not ka or not kb:
                     continue
-                if any(name_sim(p, q) >= 85 or ((_stems(p) - GENERIC) & (_stems(q) - GENERIC)) for p in ka for q in kb):
+                # two Arlington permits are two businesses unless their names agree: a shared word alone merged 219 stadium stands
+                # at 900 E Randol Mill ("M226 Papa Johns Stand", "M228 Tailgate Grill Stand") into 8
+                loose = not (df.at[a, "jur"] == "arl" and df.at[b, "jur"] == "arl")
+                if any(name_sim(p, q) >= 85 or (loose and (_stems(p) - GENERIC) & (_stems(q) - GENERIC)) for p in ka for q in kb):
                     old, new = df.at[b, "biz"], df.at[a, "biz"]
                     df.loc[df.biz == old, "biz"] = new
     return df
@@ -268,16 +294,113 @@ def elpaso_inspections():
     return out.sort_values(["lic", "d", "re"]).reset_index(drop=True)
 
 
-def arlington_inspections():
-    """Latest inspection per establishment: score, the city's letter grade (A 91-100, B 81-90, C 71-80, F below 70 per the city),
-    inspection type and the city's result ("Attempt": Pass without Followup / Pass with Followup / Closed by COA ...)."""
+ARL_CLOSED, ARL_REOPENED = "Closed by COA", "Reopened by COA"   # the city's own words (COA: the City of Arlington)
+
+
+def arlington_inspections(path=None):
+    """One row per inspection, keyed by establishment (arl_key): score, the city's letter grade (A 91-100, B 81-90, C 71-80, F below
+    70 per the city), inspection type and the city's result ("Attempt": Pass without Followup / Pass with Followup / Closed by COA /
+    Reopened by COA ...). A closure's 0 is the closure, not a score: it has no score here, and the closure and a reopening are kept
+    with no score, in the city's words ("Food Establishment Inspection: Closed by COA"). Oldest first."""
     rows = []
-    for r in json.load(open(f"{OFF}/arlington_food.json")):
+    for r in json.load(open(path or f"{OFF}/arlington_food.json")):
+        att = (r.get("Attempt") or "").strip()
         sc = pd.to_numeric((r["InspectionScore"] or "").strip(), errors="coerce")
-        dt = pd.to_datetime(r["InspectionDateText"], format="%m/%d/%Y", errors="coerce")
-        rows.append({"lic": "ARL-" + str(r["OBJECTID"]), "d": dt.strftime("%Y-%m-%d") if dt == dt else None, "score": sc,
-                     "typ": r["Inspection"], "result": r["Attempt"], "re": "Follow" in (r["Inspection"] or ""), "band": None})
-    return pd.DataFrame(rows)
+        if att == ARL_CLOSED and sc == 0:
+            sc = np.nan
+        typ = (r["Inspection"] or "").strip()
+        if att in (ARL_CLOSED, ARL_REOPENED):
+            typ = f"{typ}: {att}"
+        rows.append({"lic": arl_key(r), "d": _arl_date(r) or None, "score": sc, "typ": typ, "result": att,
+                     "re": "Follow" in (r["Inspection"] or ""), "band": None, "oid": r["OBJECTID"]})
+    out = pd.DataFrame(rows)
+    return out.sort_values(["lic", "d", "re", "oid"]).reset_index(drop=True)
+
+
+def best_inspections(groups):
+    """Several establishments' inspection rows behind one place (a renamed or re-permitted business): the one with the latest
+    scored inspection, then the one with more. None when none has a score."""
+    best = None
+    for g in groups:
+        if g is None or g.score.notna().sum() == 0:
+            continue
+        if best is None or (g.d[g.score.notna()].max(), len(g)) > (best.d[best.score.notna()].max(), len(best)):
+            best = g
+    return best
+
+
+FOOD_SERVICE = {"restaurant", "food"}
+
+
+_DIRS = {"N", "S", "E", "W", "NE", "NW", "SE", "SW", "NORTH", "SOUTH", "EAST", "WEST"}
+_COUNTER = {"POOL", "BAR", "LOUNGE", "KITCHEN", "SUSHI", "BAKERY", "DELI", "STAND", "KIOSK", "CART", "CONCESSION", "SNACK", "AT"}
+
+
+def same_permit_name(a, b):
+    """Two permits' names are one store's (a permit re-issued): they agree, carry no different stand number or compass point
+    (U416 vs U446, ROH N vs ROH S), and the longer adds no word naming a separate counter ("AUSTIN MOTEL" vs "... POOL BAR",
+    "TOM THUMB" vs "AFC SUSHI AT TOM THUMB"). Uses the d/b/a name when there is one."""
+    a, b = (re.split(r"\bD ?B ?A\b", norm_name(x or ""))[-1].strip() for x in (a, b))
+    if not a or not b:
+        return False
+    ta, tb = set(a.split()), set(b.split())
+    for marks in ({t for t in ta | tb if re.search(r"\d", t)}, (ta | tb) & _DIRS):
+        if (ta & marks) != (tb & marks) and ta & marks and tb & marks:
+            return False
+    if (ta ^ tb) & _COUNTER:
+        return False
+    return name_sim(a, b) >= 85
+
+
+COUNTER_TYPES = {"Kiosk", "Concessions", "Seasonal Fast Food"}
+
+
+def _unit(addr):
+    m = re.search(r"(?:#|\bSTE\b\.?|\bSUITE\b|\bUNIT\b)\s*([A-Z0-9-]+)", (addr or "").upper())
+    return re.sub(r"[^A-Z0-9]", "", m.group(1)) or None if m else None   # "G-104" is "G104"
+
+
+def same_store(a, b):
+    """Two permits (name, permit type, address) are one store under a re-issued permit: same store name (same_permit_name), neither
+    a kiosk or concession (a counter: El Mercadito's kiosk isn't its restaurant re-issued, QA 2026-12-03), and no different unit."""
+    (na, ta, aa), (nb, tb, ab) = a, b
+    if ta in COUNTER_TYPES or tb in COUNTER_TYPES:
+        return False
+    ua, ub = _unit(aa), _unit(ab)
+    if ua and ub and ua != ub:
+        return False
+    return same_permit_name(na, nb)
+
+
+def place_permits(own, business, kinds, by=None, about=None):
+    """The permits whose inspections a place may show: its own matched permit; when that is a bar permit, also the business's
+    food-service permits (Nick 2026-12-03); with no own permit, all of the business's. `business` is a callable (the lookup is slow).
+    A food-service permit re-issued (a business permit first inspected after the own permit's last inspection: the same store under a
+    new permit, e.g. Dunkin' 5801 Office Park Dr) is added too, so the newer one shows; permits inspected side by side (stadium
+    stands, store departments) stay apart and the place keeps its own (Nick 2026-12-03 "Keep its own"; the re-issue rule is the
+    Washington fix's, pending his yes)."""
+    if own is None:
+        return list(business())
+    if kinds.get(own) == "bar":
+        return [own] + [x for x in business() if x != own and kinds.get(x) in FOOD_SERVICE]
+    if by is not None and kinds.get(own) in FOOD_SERVICE and by.get(own) is not None:
+        until = by[own].d.max()
+        return [own] + [x for x in business() if x != own and kinds.get(x) in FOOD_SERVICE and by.get(x) is not None
+                        and by[x].d.min() > until and (about is None or same_store(about.get(own, (None,) * 3), about.get(x, (None,) * 3)))]
+    return [own]
+
+
+def pick_inspections(cands, kinds, by):
+    """The inspections a place shows, from its candidate permits (`kinds`: permit -> kind, `by`: permit -> rows). A food-service
+    permit wins over a bar permit of the same business (Nick, 2026-12-03: a place holding both shows the food-service result);
+    a bar-only place keeps its bar permit."""
+    food = best_inspections(by.get(x) for x in cands if kinds.get(x) in FOOD_SERVICE)
+    return food if food is not None else best_inspections(by.get(x) for x in cands)
+
+
+def latest_scored(g):
+    """The latest inspection with a score (rows oldest first): a later closure or reopening has none."""
+    return g[g.score.notna()].iloc[-1]
 
 
 def mixbev_receipts(months=12):
