@@ -38,7 +38,7 @@
     "https://foodscores.elpasotexas.gov/", "https://opendata.arlingtontx.gov/datasets/food-establishments"];
   const INS_SCALE = ["Scores are out of 100 under the Texas Food Establishment Rules; higher is better. Austin's own bands: Green 90–100, Yellow 70–89, Red under 70.",
     "Scores are out of 100; higher is better. El Paso: 70 or above is passing, and 60 or below starts a closure. The city calls these scores a summary; full reports are by open-records request.",
-    "Scores are out of 100; higher is better. Arlington's letter grades: A 91–100, B 81–90, C 71–80, F under 70. A closure and a reopening are shown in the city's words (“Closed by COA”, “Reopened by COA”), with no score."];
+    "Scores are out of 100; higher is better. Arlington's file gives each score without a letter; the letters follow the ranges the city publishes: A 91–100, B 81–90, C 71–80, F under 70. A score of exactly 70 is in none of them, so it is shown as the score alone, with the city’s own result for that visit. A closure and a reopening are shown in the city's words (“Closed by COA”, “Reopened by COA”), with no score."];
   const money = (k) => (k >= 1000 ? `$${(k / 1000).toFixed(1)}M` : `$${k}K`);
 
   // ---------------------------------------------------------------- search (a port of TexasEats/Models/Search.swift)
@@ -105,7 +105,7 @@
   const nameMatches = (p, q) => q.tokens.length && q.tokens.every((needles) => needles.some((n) => p.nameText.includes(n)));
 
   // ---------------------------------------------------------------- guides (TexasEats/Models/Guide.swift)
-  const NO_GRADE = "Texas has no statewide grade, and this site computes none: each score and band is the city's own.";
+  const NO_GRADE = "Texas has no statewide grade, and this site computes none: each score is the city's own, as is each Austin and El Paso band; Arlington's letters follow the ranges the city publishes.";
   const hcTag = (t) => (p) => p.hc && Boolean(p.g & t);
   const HC_SORTS = ["featured", "nearest", "name"];
   const GUIDES = {
@@ -128,6 +128,7 @@
     recent: "Latest inspection first", high: "Highest inspection score", low: "Lowest inspection score", alcohol: "Most alcohol sold" };
   let RESULTS = ["Green", "Yellow", "Red", "Passing", "Below 70", "A", "B", "C", "F"];
   const bandOf = (b) => (Number.isInteger(b) && b >= 0 && b < RESULTS.length ? RESULTS[b] : "");
+  const bandTxt = (b) => (bandOf(b) ? ` · ${bandOf(b)}` : "");   // Arlington's 70 has no letter (the city publishes none)
   const resCls = (b) => { const l = bandOf(b); return ["Red", "Below 70", "F"].includes(l) ? "low" : ["Yellow", "C"].includes(l) ? "mid" : l ? "ok" : "x"; };
   const MI = ["", "MICHELIN Recommended", "Bib Gourmand", "1 MICHELIN Star", "2 MICHELIN Stars", "3 MICHELIN Stars"];
   const CHIP = [[BBQ, "Barbecue"], [TEXMEX, "Tex-Mex"], [TAQUERIA, "Taquería"], [KOLACHE, "Kolaches"], [CFS, "Chicken-fried steak"]];
@@ -208,7 +209,7 @@
 
   function metric(p, o) {
     if (o === "nearest" && here && p.la != null) return [milesText(miles(here, p)), "away"];
-    if (st.g === "inspections" && p.idt) return [`${INS_CITY[p.ij] || ""} · ${bandOf(p.ib)} · ${p.isc}/100`, `inspected ${fmtDate(p.idt)}`];
+    if (st.g === "inspections" && p.idt) return [`${INS_CITY[p.ij] || ""}${bandTxt(p.ib)} · ${p.isc}/100`, `inspected ${fmtDate(p.idt)}`];
     if (st.g === "alcohol" && p.al != null) return [money(p.al), "a year, reported"];
     if (p.f && st.g !== "all" && st.g !== "inspections") return [String(p.f), "since"];
     return null;
@@ -320,8 +321,8 @@
     const j = p.ij;
     const i = d.in && typeof d.in === "object" ? d.in : {};
     const hist = Array.isArray(i.h) ? i.h.filter(Array.isArray) : [];
-    let h = `<p class="ex-result"><span class="ex-res ex-res-${resCls(p.ib)}">${esc(INS_CITY[j])} · ${esc(bandOf(p.ib))}</span> ${esc(p.isc)}/100 · latest inspection ${esc(fmtDate(p.idt))}</p>`;
-    if (hist.length) h += `<ul>${hist.map((v) => `<li>${esc(fmtDate(v[0]))} · ${esc(vtype(v[3]))}${num(v[2]) != null ? ` · ${esc(v[2])}/100 · ${esc(bandOf(v[1]))}` : ""}</li>`).join("")}</ul>`;
+    let h = `<p class="ex-result"><span class="ex-res ex-res-${resCls(p.ib)}">${esc(INS_CITY[j])}${esc(bandTxt(p.ib))}</span> ${esc(p.isc)}/100 · latest inspection ${esc(fmtDate(p.idt))}</p>`;
+    if (hist.length) h += `<ul>${hist.map((v) => `<li>${esc(fmtDate(v[0]))} · ${esc(vtype(v[3]))}${num(v[2]) != null ? ` · ${esc(v[2])}/100${esc(bandTxt(v[1]))}` : ""}${typeof v[4] === "string" && v[4] ? ` · ${esc(INS_CITY[j])}: “${esc(v[4])}”` : ""}</li>`).join("")}</ul>`;
     if (num(i.n) != null && i.n > hist.length) h += `<p class="ex-fine">The latest ${esc(hist.length)} of ${esc(i.n)} inspections in the last three years.</p>`;
     h += `<p class="ex-fine">${esc(INS_SCALE[j])} Shown as ${esc(INS_CITY[j])} published it. ${esc(NO_GRADE)} One inspection is a snapshot of one day. Records through ${esc(fmtDate((META.through || {})[INS_KEY[j]]))}.</p>`;
     h += `<p><a href="${esc(INS_URL[j])}" rel="noopener" target="_blank">${esc(INS_CITY[j])}'s inspection records</a></p>`;

@@ -98,7 +98,7 @@ enum InspectionCity: Int, Hashable, CaseIterable {
         switch self {
         case .austin: "Scores are out of 100 under the Texas Food Establishment Rules; higher is better. Austin's own bands: Green 90–100, Yellow 70–89, Red under 70."
         case .elPaso: "Scores are out of 100; higher is better. El Paso: 70 or above is passing, and 60 or below starts a closure. The city calls these scores a summary; full reports are by open-records request."
-        case .arlington: "Scores are out of 100; higher is better. Arlington's letter grades: A 91–100, B 81–90, C 71–80, F under 70. A closure and a reopening are shown in the city's words (\"Closed by COA\", \"Reopened by COA\"), with no score."
+        case .arlington: "Scores are out of 100; higher is better. Arlington's file gives each score without a letter; the letters follow the ranges the city publishes: A 91–100, B 81–90, C 71–80, F under 70. A score of exactly 70 is in none of them, so it is shown as the score alone, with the city's own result for that visit. A closure and a reopening are shown in the city's words (\"Closed by COA\", \"Reopened by COA\"), with no score."
         }
     }
     /// a page that opens and shows the city's own records (checked with curl)
@@ -120,8 +120,8 @@ struct InspectionBand: Hashable {
     /// the cities' low ends: Red (Austin), Below 70 (El Paso), F (Arlington)
     var isLow: Bool { ["Red", "Below 70", "F"].contains(label) }
     var isMiddle: Bool { ["Yellow", "C"].contains(label) }
-    var fill: Color { isLow ? Color(hex: 0xF9D5DB) : isMiddle ? Color(hex: 0xFFE9C2) : Color(hex: 0xDDEFE3) }
-    var ink: Color { isLow ? Color(hex: 0x7A0019) : isMiddle ? Color(hex: 0x6B3A00) : Color(hex: 0x0E5A2B) }
+    var fill: Color { label.isEmpty ? Color(hex: 0xECE7DF) : isLow ? Color(hex: 0xF9D5DB) : isMiddle ? Color(hex: 0xFFE9C2) : Color(hex: 0xDDEFE3) }
+    var ink: Color { label.isEmpty ? Color(hex: 0x3D3A35) : isLow ? Color(hex: 0x7A0019) : isMiddle ? Color(hex: 0x6B3A00) : Color(hex: 0x0E5A2B) }
 }
 
 /// What a list row shows and sorts by (core file): [city, band, score, date] of the latest inspection.
@@ -133,9 +133,10 @@ struct InspectionRecord: Hashable {
 
     /// From the JSONSerialization array (the launch path); nil when a field is missing.
     init?(array a: [Any]) {
-        guard a.count >= 4, let c = (a[0] as? Int).flatMap(InspectionCity.init(rawValue:)), let b = a[1] as? Int, let s = a[2] as? Int,
+        guard a.count >= 4, let c = (a[0] as? Int).flatMap(InspectionCity.init(rawValue:)), let s = a[2] as? Int,
               let d = a[3] as? String else { return nil }
-        city = c; band = b; score = s; self.d = d
+        // a null band is a score in none of the city's published ranges (Arlington's exactly 70): -1 = no band, shown as the score alone
+        city = c; band = (a[1] as? Int) ?? -1; score = s; self.d = d
     }
 
     init(city: InspectionCity, band: Int, score: Int, d: String) { self.city = city; self.band = band; self.score = score; self.d = d }
@@ -148,6 +149,8 @@ struct InspectionVisit: Decodable, Hashable {
     let band: Int?
     let score: Int?
     let t: Int
+    /// The city's own result ("Fail", "Pass with Followup"), sent only for a score with no letter (Arlington's exactly 70)
+    let result: String?
 
     init(from decoder: Decoder) throws {
         var c = try decoder.unkeyedContainer()
@@ -155,6 +158,7 @@ struct InspectionVisit: Decodable, Hashable {
         band = try c.decodeIfPresent(Int.self)
         score = try c.decodeIfPresent(Int.self)
         t = try c.decode(Int.self)
+        result = c.isAtEnd ? nil : try c.decodeIfPresent(String.self)
     }
 }
 

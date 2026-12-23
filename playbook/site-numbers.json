@@ -37,7 +37,8 @@
    "B": 364,
    "A": 424,
    "C": 110,
-   "F": 5
+   "F": 4,
+   "null": 1
   }
  },
  "inspections_through": {
@@ -163,8 +164,8 @@
  "noindex_pages": [],
  "web_app_data_bytes": {
   "data/core.json": {
-   "raw": 8685076,
-   "gzip": 1366061
+   "raw": 8685079,
+   "gzip": 1366063
   },
   "data/detail-anderson-county.json": {
    "raw": 6372,
@@ -176,27 +177,27 @@
   },
   "data/detail-angelina-county.json": {
    "raw": 14061,
-   "gzip": 3380
+   "gzip": 3379
   },
   "data/detail-aransas-county.json": {
    "raw": 8613,
-   "gzip": 2204
+   "gzip": 2203
   },
   "data/detail-archer-county.json": {
    "raw": 903,
-   "gzip": 382
+   "gzip": 380
   },
   "data/detail-armstrong-county.json": {
    "raw": 393,
-   "gzip": 232
+   "gzip": 233
   },
   "data/detail-atascosa-county.json": {
    "raw": 8038,
-   "gzip": 2061
+   "gzip": 2062
   },
   "data/detail-austin-county.json": {
    "raw": 8393,
-   "gzip": 2152
+   "gzip": 2153
   },
   "data/detail-bailey-county.json": {
    "raw": 1086,
@@ -204,7 +205,7 @@
   },
   "data/detail-bandera-county.json": {
    "raw": 5219,
-   "gzip": 1378
+   "gzip": 1377
   },
   "data/detail-bastrop-county.json": {
    "raw": 19405,
@@ -212,23 +213,23 @@
   },
   "data/detail-baylor-county.json": {
    "raw": 557,
-   "gzip": 307
+   "gzip": 308
   },
   "data/detail-bee-county.json": {
    "raw": 5208,
-   "gzip": 1380
+   "gzip": 1381
   },
   "data/detail-bell-county.json": {
    "raw": 70577,
-   "gzip": 14911
+   "gzip": 14913
   },
   "data/detail-bexar-county.json": {
    "raw": 457179,
-   "gzip": 92360
+   "gzip": 92359
   },
   "data/detail-blanco-county.json": {
    "raw": 8259,
-   "gzip": 2087
+   "gzip": 2088
   },
   "data/detail-borden-county.json": {
    "raw": 51,
@@ -236,7 +237,7 @@
   },
   "data/detail-bosque-county.json": {
    "raw": 3597,
-   "gzip": 1119
+   "gzip": 1120
   },
   "data/detail-bowie-county.json": {
    "raw": 18389,
@@ -248,7 +249,7 @@
   },
   "data/detail-brazos-county.json": {
    "raw": 53500,
-   "gzip": 11691
+   "gzip": 11692
   },
   "data/detail-brewster-county.json": {
    "raw": 4418,
@@ -256,23 +257,23 @@
   },
   "data/detail-briscoe-county.json": {
    "raw": 185,
-   "gzip": 134
+   "gzip": 133
   },
   "data/detail-brooks-county.json": {
    "raw": 1233,
-   "gzip": 512
+   "gzip": 513
   },
   "data/detail-brown-county.json": {
    "raw": 7450,
-   "gzip": 1905
+   "gzip": 1906
   },
   "data/detail-burleson-county.json": {
    "raw": 4143,
-   "gzip": 1212
+   "gzip": 1213
   },
   "data/detail-burnet-county.json": {
    "raw": 14289,
-   "gzip": 3519
+   "gzip": 3521
   },
   "data/detail-caldwell-county.json": {
    "raw": 12066,
@@ -280,7 +281,7 @@
   },
   "data/detail-calhoun-county.json": {
    "raw": 5580,
-   "gzip": 1553
+   "gzip": 1554
   },
   "data/detail-callahan-county.json": {
    "raw": 1815,
@@ -292,11 +293,11 @@
   },
   "data/detail-camp-county.json": {
    "raw": 1936,
-   "gzip": 727
+   "gzip": 726
   },
   "data/detail-carson-county.json": {
    "raw": 548,
-   "gzip": 296
+   "gzip": 297
   },
   "data/detail-cass-county.json": {
    "raw": 3113,
@@ -308,7 +309,7 @@
   },
   "data/detail-chambers-county.json": {
    "raw": 11583,
-   "gzip": 3108
+   "gzip": 3110
   },
   "data/detail-cherokee-county.json": {
    "raw": 5872,
@@ -316,11 +317,11 @@
   },
   "data/detail-childress-county.json": {
    "raw": 1713,
-   "gzip": 595
+   "gzip": 596
   },
   "data/detail-clay-county.json": {
    "raw": 1103,
-   "gzip": 497
+   "gzip": 496
   },
   "data/detail-cochran-county.json": {
    "raw": 81,
@@ -328,51 +329,51 @@
   },
   "data/detail-coke-county.json": {
    "raw": 171,
-   "gzip": 100
+   "gzip": 101
   },
   "data/detail-coleman-county.json": {
    "raw": 1840,
-   "gzip": 605
+   "gzip": 604
   },
   "data/detail-collin-county.json": {
    "raw": 266961,
-   "gzip": 53365
+   "gzip": 53362
   },
   "data/detail-collingsworth-county.json": {
    "raw": 309,
-   "gzip": 188
+   "gzip": 189
   },
   "data/detail-colorado-county.json": {
    "raw": 6375,
-   "gzip": 1759
+   "gzip": 1760
   },
   "data/detail-comal-county.json": {
    "raw": 53834,
-   "gzip": 11540
+   "gzip": 11541
   },
   "data/detail-comanche-county.json": {
    "raw": 2112,
-   "gzip": 736
+   "gzip": 737
   },
   "data/detail-concho-county.json": {
    "raw": 492,
-   "gzip": 284
+   "gzip": 285
   },
   "data/detail-cooke-county.json": {
    "raw": 9772,
-   "gzip": 2498
+   "gzip": 2499
   },
   "data/detail-coryell-county.json": {
    "raw": 8222,
-   "gzip": 2196
+   "gzip": 2194
   },
   "data/detail-cottle-county.json": {
    "raw": 259,
-   "gzip": 193
+   "gzip": 194
   },
   "data/detail-crane-county.json": {
    "raw": 663,
-   "gzip": 329
+   "gzip": 328
   },
   "data/detail-crockett-county.json": {
    "raw": 601,
@@ -380,15 +381,15 @@
   },
   "data/detail-crosby-county.json": {
    "raw": 432,
-   "gzip": 225
+   "gzip": 227
   },
   "data/detail-culberson-county.json": {
    "raw": 1351,
-   "gzip": 527
+   "gzip": 528
   },
   "data/detail-dallam-county.json": {
    "raw": 2486,
-   "gzip": 799
+   "gzip": 798
   },
   "data/detail-dallas-county.json": {
    "raw": 612937,
@@ -400,11 +401,11 @@
   },
   "data/detail-deaf-smith-county.json": {
    "raw": 2868,
-   "gzip": 874
+   "gzip": 872
   },
   "data/detail-delta-county.json": {
    "raw": 800,
-   "gzip": 384
+   "gzip": 381
   },
   "data/detail-denton-county.json": {
    "raw": 194234,
@@ -420,7 +421,7 @@
   },
   "data/detail-dimmit-county.json": {
    "raw": 2261,
-   "gzip": 788
+   "gzip": 790
   },
   "data/detail-donley-county.json": {
    "raw": 639,
@@ -432,19 +433,19 @@
   },
   "data/detail-eastland-county.json": {
    "raw": 3569,
-   "gzip": 1027
+   "gzip": 1029
   },
   "data/detail-ector-county.json": {
    "raw": 36420,
-   "gzip": 7867
+   "gzip": 7868
   },
   "data/detail-edwards-county.json": {
    "raw": 396,
-   "gzip": 239
+   "gzip": 240
   },
   "data/detail-el-paso-county.json": {
    "raw": 479558,
-   "gzip": 88554
+   "gzip": 88555
   },
   "data/detail-ellis-county.json": {
    "raw": 37473,
@@ -456,15 +457,15 @@
   },
   "data/detail-falls-county.json": {
    "raw": 2225,
-   "gzip": 775
+   "gzip": 777
   },
   "data/detail-fannin-county.json": {
    "raw": 3416,
-   "gzip": 1070
+   "gzip": 1071
   },
   "data/detail-fayette-county.json": {
    "raw": 12259,
-   "gzip": 2944
+   "gzip": 2943
   },
   "data/detail-fisher-county.json": {
    "raw": 166,
@@ -472,7 +473,7 @@
   },
   "data/detail-floyd-county.json": {
    "raw": 582,
-   "gzip": 317
+   "gzip": 316
   },
   "data/detail-foard-county.json": {
    "raw": 111,
@@ -480,7 +481,7 @@
   },
   "data/detail-fort-bend-county.json": {
    "raw": 143423,
-   "gzip": 30068
+   "gzip": 30066
   },
   "data/detail-franklin-county.json": {
    "raw": 1042,
@@ -500,11 +501,11 @@
   },
   "data/detail-galveston-county.json": {
    "raw": 92991,
-   "gzip": 18857
+   "gzip": 18855
   },
   "data/detail-garza-county.json": {
    "raw": 1525,
-   "gzip": 603
+   "gzip": 602
   },
   "data/detail-gillespie-county.json": {
    "raw": 22700,
@@ -516,7 +517,7 @@
   },
   "data/detail-gonzales-county.json": {
    "raw": 4823,
-   "gzip": 1398
+   "gzip": 1400
   },
   "data/detail-gray-county.json": {
    "raw": 3555,
@@ -524,7 +525,7 @@
   },
   "data/detail-grayson-county.json": {
    "raw": 27600,
-   "gzip": 6434
+   "gzip": 6431
   },
   "data/detail-gregg-county.json": {
    "raw": 34101,
@@ -532,11 +533,11 @@
   },
   "data/detail-grimes-county.json": {
    "raw": 8066,
-   "gzip": 2022
+   "gzip": 2024
   },
   "data/detail-guadalupe-county.json": {
    "raw": 26674,
-   "gzip": 6166
+   "gzip": 6167
   },
   "data/detail-hale-county.json": {
    "raw": 4684,
@@ -544,7 +545,7 @@
   },
   "data/detail-hall-county.json": {
    "raw": 504,
-   "gzip": 281
+   "gzip": 280
   },
   "data/detail-hamilton-county.json": {
    "raw": 2854,
@@ -556,7 +557,7 @@
   },
   "data/detail-hardeman-county.json": {
    "raw": 780,
-   "gzip": 387
+   "gzip": 388
   },
   "data/detail-hardin-county.json": {
    "raw": 8276,
@@ -568,15 +569,15 @@
   },
   "data/detail-harrison-county.json": {
    "raw": 8745,
-   "gzip": 2278
+   "gzip": 2276
   },
   "data/detail-hartley-county.json": {
    "raw": 423,
-   "gzip": 208
+   "gzip": 205
   },
   "data/detail-haskell-county.json": {
    "raw": 787,
-   "gzip": 385
+   "gzip": 386
   },
   "data/detail-hays-county.json": {
    "raw": 67956,
@@ -592,7 +593,7 @@
   },
   "data/detail-hidalgo-county.json": {
    "raw": 155907,
-   "gzip": 32566
+   "gzip": 32567
   },
   "data/detail-hill-county.json": {
    "raw": 6538,
@@ -600,15 +601,15 @@
   },
   "data/detail-hockley-county.json": {
    "raw": 2707,
-   "gzip": 925
+   "gzip": 924
   },
   "data/detail-hood-county.json": {
    "raw": 14352,
-   "gzip": 3400
+   "gzip": 3401
   },
   "data/detail-hopkins-county.json": {
    "raw": 7182,
-   "gzip": 1988
+   "gzip": 1989
   },
   "data/detail-houston-county.json": {
    "raw": 3006,
@@ -632,7 +633,7 @@
   },
   "data/detail-irion-county.json": {
    "raw": 81,
-   "gzip": 81
+   "gzip": 82
   },
   "data/detail-jack-county.json": {
    "raw": 1199,
@@ -640,15 +641,15 @@
   },
   "data/detail-jackson-county.json": {
    "raw": 2359,
-   "gzip": 774
+   "gzip": 775
   },
   "data/detail-jasper-county.json": {
    "raw": 4111,
-   "gzip": 1219
+   "gzip": 1220
   },
   "data/detail-jeff-davis-county.json": {
    "raw": 921,
-   "gzip": 364
+   "gzip": 366
   },
   "data/detail-jefferson-county.json": {
    "raw": 55225,
@@ -656,7 +657,7 @@
   },
   "data/detail-jim-hogg-county.json": {
    "raw": 1021,
-   "gzip": 429
+   "gzip": 430
   },
   "data/detail-jim-wells-county.json": {
    "raw": 7568,
@@ -672,23 +673,23 @@
   },
   "data/detail-karnes-county.json": {
    "raw": 3352,
-   "gzip": 1015
+   "gzip": 1016
   },
   "data/detail-kaufman-county.json": {
    "raw": 24906,
-   "gzip": 5748
+   "gzip": 5749
   },
   "data/detail-kendall-county.json": {
    "raw": 14590,
-   "gzip": 3478
+   "gzip": 3479
   },
   "data/detail-kerr-county.json": {
    "raw": 15073,
-   "gzip": 3571
+   "gzip": 3572
   },
   "data/detail-kimble-county.json": {
    "raw": 1789,
-   "gzip": 684
+   "gzip": 685
   },
   "data/detail-kinney-county.json": {
    "raw": 519,
@@ -696,7 +697,7 @@
   },
   "data/detail-kleberg-county.json": {
    "raw": 7441,
-   "gzip": 2007
+   "gzip": 2008
   },
   "data/detail-knox-county.json": {
    "raw": 490,
@@ -708,7 +709,7 @@
   },
   "data/detail-lamar-county.json": {
    "raw": 8104,
-   "gzip": 2063
+   "gzip": 2064
   },
   "data/detail-lamb-county.json": {
    "raw": 1450,
@@ -720,11 +721,11 @@
   },
   "data/detail-lavaca-county.json": {
    "raw": 3793,
-   "gzip": 1092
+   "gzip": 1093
   },
   "data/detail-lee-county.json": {
    "raw": 3754,
-   "gzip": 1139
+   "gzip": 1140
   },
   "data/detail-leon-county.json": {
    "raw": 3790,
@@ -732,23 +733,23 @@
   },
   "data/detail-liberty-county.json": {
    "raw": 13655,
-   "gzip": 3191
+   "gzip": 3192
   },
   "data/detail-limestone-county.json": {
    "raw": 4033,
-   "gzip": 1153
+   "gzip": 1154
   },
   "data/detail-lipscomb-county.json": {
    "raw": 111,
-   "gzip": 89
+   "gzip": 92
   },
   "data/detail-live-oak-county.json": {
    "raw": 2695,
-   "gzip": 841
+   "gzip": 842
   },
   "data/detail-llano-county.json": {
    "raw": 6167,
-   "gzip": 1655
+   "gzip": 1654
   },
   "data/detail-loving-county.json": {
    "raw": 51,
@@ -768,7 +769,7 @@
   },
   "data/detail-marion-county.json": {
    "raw": 2376,
-   "gzip": 786
+   "gzip": 787
   },
   "data/detail-martin-county.json": {
    "raw": 632,
@@ -776,23 +777,23 @@
   },
   "data/detail-mason-county.json": {
    "raw": 1415,
-   "gzip": 551
+   "gzip": 552
   },
   "data/detail-matagorda-county.json": {
    "raw": 9068,
-   "gzip": 2242
+   "gzip": 2243
   },
   "data/detail-maverick-county.json": {
    "raw": 8678,
-   "gzip": 2247
+   "gzip": 2248
   },
   "data/detail-mcculloch-county.json": {
    "raw": 1878,
-   "gzip": 689
+   "gzip": 687
   },
   "data/detail-mclennan-county.json": {
    "raw": 57278,
-   "gzip": 12684
+   "gzip": 12683
   },
   "data/detail-mcmullen-county.json": {
    "raw": 116,
@@ -804,15 +805,15 @@
   },
   "data/detail-menard-county.json": {
    "raw": 432,
-   "gzip": 229
+   "gzip": 228
   },
   "data/detail-midland-county.json": {
    "raw": 40779,
-   "gzip": 8914
+   "gzip": 8917
   },
   "data/detail-milam-county.json": {
    "raw": 5525,
-   "gzip": 1445
+   "gzip": 1446
   },
   "data/detail-mills-county.json": {
    "raw": 1154,
@@ -824,23 +825,23 @@
   },
   "data/detail-montague-county.json": {
    "raw": 4235,
-   "gzip": 1241
+   "gzip": 1240
   },
   "data/detail-montgomery-county.json": {
    "raw": 149981,
-   "gzip": 30525
+   "gzip": 30524
   },
   "data/detail-moore-county.json": {
    "raw": 3904,
-   "gzip": 1220
+   "gzip": 1219
   },
   "data/detail-morris-county.json": {
    "raw": 1586,
-   "gzip": 666
+   "gzip": 665
   },
   "data/detail-motley-county.json": {
    "raw": 162,
-   "gzip": 158
+   "gzip": 159
   },
   "data/detail-nacogdoches-county.json": {
    "raw": 11087,
@@ -848,7 +849,7 @@
   },
   "data/detail-navarro-county.json": {
    "raw": 8668,
-   "gzip": 2233
+   "gzip": 2232
   },
   "data/detail-newton-county.json": {
    "raw": 252,
@@ -860,27 +861,27 @@
   },
   "data/detail-nueces-county.json": {
    "raw": 94563,
-   "gzip": 18680
+   "gzip": 18681
   },
   "data/detail-ochiltree-county.json": {
    "raw": 2118,
-   "gzip": 712
+   "gzip": 713
   },
   "data/detail-oldham-county.json": {
    "raw": 657,
-   "gzip": 360
+   "gzip": 356
   },
   "data/detail-orange-county.json": {
    "raw": 13659,
-   "gzip": 3321
+   "gzip": 3322
   },
   "data/detail-other.json": {
    "raw": 153,
-   "gzip": 154
+   "gzip": 155
   },
   "data/detail-palo-pinto-county.json": {
    "raw": 9005,
-   "gzip": 2330
+   "gzip": 2329
   },
   "data/detail-panola-county.json": {
    "raw": 2296,
@@ -892,11 +893,11 @@
   },
   "data/detail-parmer-county.json": {
    "raw": 689,
-   "gzip": 339
+   "gzip": 340
   },
   "data/detail-pecos-county.json": {
    "raw": 3447,
-   "gzip": 1071
+   "gzip": 1070
   },
   "data/detail-polk-county.json": {
    "raw": 7163,
@@ -916,19 +917,19 @@
   },
   "data/detail-randall-county.json": {
    "raw": 22763,
-   "gzip": 5231
+   "gzip": 5232
   },
   "data/detail-reagan-county.json": {
    "raw": 625,
-   "gzip": 319
+   "gzip": 320
   },
   "data/detail-real-county.json": {
    "raw": 1472,
-   "gzip": 550
+   "gzip": 551
   },
   "data/detail-red-river-county.json": {
    "raw": 1037,
-   "gzip": 465
+   "gzip": 466
   },
   "data/detail-reeves-county.json": {
    "raw": 4222,
@@ -936,7 +937,7 @@
   },
   "data/detail-refugio-county.json": {
    "raw": 2006,
-   "gzip": 695
+   "gzip": 696
   },
   "data/detail-robertson-county.json": {
    "raw": 3746,
@@ -944,7 +945,7 @@
   },
   "data/detail-rockwall-county.json": {
    "raw": 28424,
-   "gzip": 6360
+   "gzip": 6362
   },
   "data/detail-runnels-county.json": {
    "raw": 1899,
@@ -956,23 +957,23 @@
   },
   "data/detail-sabine-county.json": {
    "raw": 1545,
-   "gzip": 594
+   "gzip": 595
   },
   "data/detail-san-augustine-county.json": {
    "raw": 290,
-   "gzip": 148
+   "gzip": 149
   },
   "data/detail-san-jacinto-county.json": {
    "raw": 1910,
-   "gzip": 668
+   "gzip": 669
   },
   "data/detail-san-patricio-county.json": {
    "raw": 14994,
-   "gzip": 3602
+   "gzip": 3603
   },
   "data/detail-san-saba-county.json": {
    "raw": 1520,
-   "gzip": 591
+   "gzip": 590
   },
   "data/detail-schleicher-county.json": {
    "raw": 81,
@@ -980,7 +981,7 @@
   },
   "data/detail-scurry-county.json": {
    "raw": 2796,
-   "gzip": 870
+   "gzip": 871
   },
   "data/detail-shackelford-county.json": {
    "raw": 535,
@@ -988,15 +989,15 @@
   },
   "data/detail-shelby-county.json": {
    "raw": 3349,
-   "gzip": 998
+   "gzip": 999
   },
   "data/detail-sherman-county.json": {
    "raw": 260,
-   "gzip": 202
+   "gzip": 203
   },
   "data/detail-smith-county.json": {
    "raw": 47848,
-   "gzip": 10077
+   "gzip": 10078
   },
   "data/detail-somervell-county.json": {
    "raw": 3716,
@@ -1004,43 +1005,43 @@
   },
   "data/detail-starr-county.json": {
    "raw": 9553,
-   "gzip": 2327
+   "gzip": 2329
   },
   "data/detail-stephens-county.json": {
    "raw": 2081,
-   "gzip": 712
+   "gzip": 713
   },
   "data/detail-sterling-county.json": {
    "raw": 166,
-   "gzip": 148
+   "gzip": 150
   },
   "data/detail-stonewall-county.json": {
    "raw": 111,
-   "gzip": 86
+   "gzip": 87
   },
   "data/detail-sutton-county.json": {
    "raw": 1339,
-   "gzip": 555
+   "gzip": 556
   },
   "data/detail-swisher-county.json": {
    "raw": 618,
    "gzip": 321
   },
   "data/detail-tarrant-county.json": {
-   "raw": 526444,
-   "gzip": 106074
+   "raw": 526488,
+   "gzip": 106108
   },
   "data/detail-taylor-county.json": {
    "raw": 32273,
-   "gzip": 7252
+   "gzip": 7254
   },
   "data/detail-terrell-county.json": {
    "raw": 406,
-   "gzip": 250
+   "gzip": 251
   },
   "data/detail-terry-county.json": {
    "raw": 2319,
-   "gzip": 737
+   "gzip": 740
   },
   "data/detail-throckmorton-county.json": {
    "raw": 51,
@@ -1048,11 +1049,11 @@
   },
   "data/detail-titus-county.json": {
    "raw": 5979,
-   "gzip": 1640
+   "gzip": 1639
   },
   "data/detail-tom-green-county.json": {
    "raw": 26649,
-   "gzip": 6052
+   "gzip": 6053
   },
   "data/detail-travis-county.json": {
    "raw": 632426,
@@ -1060,11 +1061,11 @@
   },
   "data/detail-trinity-county.json": {
    "raw": 2359,
-   "gzip": 741
+   "gzip": 742
   },
   "data/detail-tyler-county.json": {
    "raw": 1224,
-   "gzip": 498
+   "gzip": 497
   },
   "data/detail-upshur-county.json": {
    "raw": 3645,
@@ -1072,11 +1073,11 @@
   },
   "data/detail-upton-county.json": {
    "raw": 358,
-   "gzip": 213
+   "gzip": 218
   },
   "data/detail-uvalde-county.json": {
    "raw": 6364,
-   "gzip": 1660
+   "gzip": 1661
   },
   "data/detail-val-verde-county.json": {
    "raw": 7956,
@@ -1084,11 +1085,11 @@
   },
   "data/detail-van-zandt-county.json": {
    "raw": 8751,
-   "gzip": 2257
+   "gzip": 2256
   },
   "data/detail-victoria-county.json": {
    "raw": 20463,
-   "gzip": 4724
+   "gzip": 4723
   },
   "data/detail-walker-county.json": {
    "raw": 11352,
@@ -1100,23 +1101,23 @@
   },
   "data/detail-ward-county.json": {
    "raw": 3023,
-   "gzip": 964
+   "gzip": 963
   },
   "data/detail-washington-county.json": {
    "raw": 12234,
-   "gzip": 2931
+   "gzip": 2930
   },
   "data/detail-webb-county.json": {
    "raw": 52152,
-   "gzip": 11003
+   "gzip": 11004
   },
   "data/detail-wharton-county.json": {
    "raw": 8512,
-   "gzip": 2201
+   "gzip": 2202
   },
   "data/detail-wheeler-county.json": {
    "raw": 1377,
-   "gzip": 548
+   "gzip": 549
   },
   "data/detail-wichita-county.json": {
    "raw": 27405,
@@ -1124,23 +1125,23 @@
   },
   "data/detail-wilbarger-county.json": {
    "raw": 2382,
-   "gzip": 790
+   "gzip": 791
   },
   "data/detail-willacy-county.json": {
    "raw": 2597,
-   "gzip": 876
+   "gzip": 875
   },
   "data/detail-williamson-county.json": {
    "raw": 150544,
-   "gzip": 31226
+   "gzip": 31224
   },
   "data/detail-wilson-county.json": {
    "raw": 7577,
-   "gzip": 1873
+   "gzip": 1874
   },
   "data/detail-winkler-county.json": {
    "raw": 2209,
-   "gzip": 757
+   "gzip": 758
   },
   "data/detail-wise-county.json": {
    "raw": 8919,
@@ -1148,7 +1149,7 @@
   },
   "data/detail-wood-county.json": {
    "raw": 7099,
-   "gzip": 1908
+   "gzip": 1906
   },
   "data/detail-yoakum-county.json": {
    "raw": 1324,
@@ -1164,11 +1165,11 @@
   },
   "data/detail-zavala-county.json": {
    "raw": 1697,
-   "gzip": 609
+   "gzip": 610
   },
   "data/ids.json": {
    "raw": 1021364,
-   "gzip": 590892
+   "gzip": 590894
   },
   "data/tx_shapes.json": {
    "raw": 232013,

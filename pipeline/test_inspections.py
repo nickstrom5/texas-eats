@@ -182,3 +182,30 @@ class AustinOutOfBusiness(unittest.TestCase):
             self.assertEqual(official.austin_oob_lics(path), ["AUS-1", "AUS-2", "AUS-3", "AUS-6", "AUS-7"])
         finally:
             os.remove(path)
+
+
+def _texas_fn(name):
+    """One function from texas.py, which builds everything on import, so it is read out of the source instead."""
+    import ast
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "texas.py")).read()
+    fn = next(n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == name)
+    ns = {}
+    exec(compile(ast.Module([fn], []), "texas.py", "exec"), ns)
+    return ns[name]
+
+
+class Bands(unittest.TestCase):
+    """Each city's band as it publishes it. Arlington's ranges are A 91-100, B 81-90, C 71-80, F below 70 (city news page
+    2025-11-10): exactly 70 is in none of them, so it gets no letter (QA 2026-12-22), never an F of ours."""
+
+    def test_arlington_ranges(self):
+        band = _texas_fn("band")
+        for score, want in ((100, "A"), (91, "A"), (90, "B"), (81, "B"), (80, "C"), (71, "C"), (70, ""), (69, "F"), (0, "F")):
+            self.assertEqual(band("arl", score), want, score)
+
+    def test_austin_and_el_paso_unchanged(self):
+        band = _texas_fn("band")
+        self.assertEqual(band("aus", 70), "Yellow")
+        self.assertEqual(band("aus", 70, "Red"), "Red")      # the city's own band wins over the score
+        self.assertEqual(band("elp", 70), "Passing")
+        self.assertEqual(band("elp", 69), "Below 70")

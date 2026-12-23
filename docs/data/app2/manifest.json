@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "version": "2026-11-15.3",
+ "version": "2026-11-15.4",
  "records_through": "2026-11-15",
  "min_app_build": 1,
  "files": {
@@ -20,8 +20,8 @@
    "bytes": 211759
   },
   "detail-dallas-fort-worth": {
-   "path": "detail-dallas-fort-worth-9d661a21f42e.json",
-   "sha256": "9d661a21f42ed436a2d73048b29a1938c48935f500e861b6869436730ee631ae",
+   "path": "detail-dallas-fort-worth-3063ba5ff150.json",
+   "sha256": "3063ba5ff150822113a19af8b74e6b2e934cfb7f07003696fa90691021f82e39",
    "bytes": 2423292
   },
   "detail-east-texas": {
@@ -55,36 +55,36 @@
    "bytes": 801764
   },
   "places": {
-   "path": "places-9bf475f63854.json",
-   "sha256": "9bf475f638543f932ba93d2236da1c2666516f0fe14cb8e454b81bfa4335192e",
-   "bytes": 14899001
+   "path": "places-198b4b85bb2a.json",
+   "sha256": "198b4b85bb2a56ffaa537d123be05318ff569a0e85b2bbfcc19abbe94de1b495",
+   "bytes": 14899004
   },
   "state": {
-   "path": "state-e6dec99430e8.json",
-   "sha256": "e6dec99430e89f2136ba6e77d9a871ce9f4ac9c5076668c55e43312e6203262f",
-   "bytes": 26427
+   "path": "state-51a57d1887f3.json",
+   "sha256": "51a57d1887f37ff270aba8361cc3c7443eb83ea0b6ac816d3a579d92f0382a74",
+   "bytes": 26689
   }
  },
  "counts": {
   "places": 84298,
   "restaurants": 78564,
-  "bytes": 23403631
+  "bytes": 23403896
  },
  "previous": {
-  "version": "2026-11-15.2",
+  "version": "2026-11-15.3",
   "files": {
    "detail-all": "detail-all-06c9f29c79f6.json",
-   "detail-austin-central-texas": "detail-austin-central-texas-88ebcdf4a43d.json",
-   "detail-coastal-bend": "detail-coastal-bend-84a8c4ad6449.json",
-   "detail-dallas-fort-worth": "detail-dallas-fort-worth-02b287de7cf2.json",
-   "detail-east-texas": "detail-east-texas-d80367472815.json",
-   "detail-el-paso-west-texas": "detail-el-paso-west-texas-4b7644401b31.json",
-   "detail-houston-gulf-coast": "detail-houston-gulf-coast-8d3bf2eaec6a.json",
-   "detail-panhandle-plains": "detail-panhandle-plains-8d082cb372f3.json",
-   "detail-rio-grande-valley-border": "detail-rio-grande-valley-border-fdacba33f0d6.json",
-   "detail-san-antonio-hill-country": "detail-san-antonio-hill-country-ccc66486fabe.json",
-   "places": "places-4112bc48ecb9.json",
-   "state": "state-57495544e3f8.json"
+   "detail-austin-central-texas": "detail-austin-central-texas-0724df5b3a8d.json",
+   "detail-coastal-bend": "detail-coastal-bend-b783b2516bcb.json",
+   "detail-dallas-fort-worth": "detail-dallas-fort-worth-9d661a21f42e.json",
+   "detail-east-texas": "detail-east-texas-ade54899dda4.json",
+   "detail-el-paso-west-texas": "detail-el-paso-west-texas-c83f3811a2f0.json",
+   "detail-houston-gulf-coast": "detail-houston-gulf-coast-a9363d690666.json",
+   "detail-panhandle-plains": "detail-panhandle-plains-ee10ef74b1e2.json",
+   "detail-rio-grande-valley-border": "detail-rio-grande-valley-border-67241c3db31d.json",
+   "detail-san-antonio-hill-country": "detail-san-antonio-hill-country-f0ff8d0cbdd9.json",
+   "places": "places-9bf475f63854.json",
+   "state": "state-e6dec99430e8.json"
   }
  }
 }

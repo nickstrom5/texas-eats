@@ -63,14 +63,14 @@ struct BandBadge: View {
     var large = false
 
     var body: some View {
-        Text(([city.name, band.label] + (score.map { ["\($0)/100"] } ?? [])).joined(separator: " · ").uppercased())
+        Text(([city.name] + (band.label.isEmpty ? [] : [band.label]) + (score.map { ["\($0)/100"] } ?? [])).joined(separator: " · ").uppercased())
             .font(large ? .footnote.weight(.heavy) : .caption2.weight(.heavy))
             .tracking(0.4)
             .multilineTextAlignment(.leading)
             .padding(.horizontal, large ? 10 : 7).padding(.vertical, large ? 6 : 3)
             .foregroundStyle(band.ink)
             .background(RoundedRectangle(cornerRadius: 6).fill(band.fill))
-            .accessibilityLabel("\(city.name) inspection: \(band.label)" + (score.map { ", score \($0) out of 100" } ?? ""))
+            .accessibilityLabel("\(city.name) inspection" + (band.label.isEmpty ? "" : ": \(band.label)") + (score.map { ", score \($0) out of 100" } ?? ""))
     }
 }
 

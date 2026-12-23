@@ -195,8 +195,8 @@ struct PlaceDetailView: View {
                         Text(DayFormat.text(v.d) ?? v.d).font(.subheadline).monospacedDigit().foregroundStyle(Theme.ink2)
                         Text(model.visitType(v.t)).font(.subheadline).foregroundStyle(Theme.muted)
                         Spacer(minLength: 8)
-                        if let sc = v.score, let b = v.band {
-                            Text("\(sc)/100 · \(model.band(b).label)").font(.subheadline.weight(.semibold)).monospacedDigit().foregroundStyle(Theme.ink)
+                        if let sc = v.score {
+                            Text("\(sc)/100" + (v.band.map { model.band($0).label }.flatMap { $0.isEmpty ? nil : " · \($0)" } ?? "") + (v.result.map { " · “\($0)”" } ?? "")).font(.subheadline.weight(.semibold)).monospacedDigit().foregroundStyle(Theme.ink)
                         }
                     }
                 }

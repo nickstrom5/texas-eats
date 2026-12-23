@@ -1253,7 +1253,8 @@ def band(jur, score, b_=None):
         return {"Green": "Green", "Yellow": "Yellow", "Red": "Red"}.get(b_) or ("Green" if score >= 90 else "Yellow" if score >= 70 else "Red")
     if jur == "elp":
         return "Passing" if score >= 70 else "Below 70"
-    return "A" if score >= 91 else "B" if score >= 81 else "C" if score >= 71 else "F"
+    # the city's ranges (A 91-100, B 81-90, C 71-80, F below 70) leave out exactly 70: "" = a score with no letter (QA 2026-12-22)
+    return "A" if score >= 91 else "B" if score >= 81 else "C" if score >= 71 else "F" if score < 70 else ""
 
 
 RES = ["Green", "Yellow", "Red", "Passing", "Below 70", "A", "B", "C", "F"]
@@ -1285,7 +1286,9 @@ for off_, b, k, cty, st_ in zip(o.off, o.biz, o.k, o.county, o.street):
     recs.append([band(j_, last.score, last.band), int(round(last.score)), last.d, last.typ, int(g.score.notna().sum()),
                  int(sum(b_ in LOW for b_ in bands)),
                  int(sum(str(getattr(r_, "result", "") or "") == official.ARL_CLOSED for r_ in g.itertuples())),
-                 [[r_.d, b_, int(round(r_.score)) if r_.score == r_.score else None, r_.typ] for r_, b_ in zip(g.itertuples(), bands)][::-1],
+                 # a score with no letter (Arlington's exactly 70) carries the city's own result as a fifth value ("Fail", QA 2026-12-22)
+                 [[r_.d, b_, int(round(r_.score)) if r_.score == r_.score else None, r_.typ]
+                  + ([str(r_.result)] if b_ == "" and str(getattr(r_, "result", "") or "") else []) for r_, b_ in zip(g.itertuples(), bands)][::-1],
                  None, j_])
 o[cols_i] = pd.DataFrame(recs, index=o.index, columns=cols_i)
 INS_THROUGH = {j_: INS.d[INS.jur == j_].max() for j_ in ("aus", "elp", "arl")}
@@ -1602,8 +1605,8 @@ if APP:
         if x.alc == x.alc and x.alc is not None: dt_["aln"] = int(x.alc_n)
         if isinstance(x.in_res, str):
             # core: [city, band, score, date] of the latest inspection; detail: the history, latest first
-            p["in"] = [INSJ.index(x.in_jur), RES.index(x.in_res), int(x.in_pts), x.in_date]
-            dt_["in"] = {"n": int(x.in_n), "h": [[d, RES.index(b_) if b_ else None, sc, ITYPES.index(t_)] for d, b_, sc, t_ in x.in_hist[:8]]}
+            p["in"] = [INSJ.index(x.in_jur), RES.index(x.in_res) if x.in_res else None, int(x.in_pts), x.in_date]
+            dt_["in"] = {"n": int(x.in_n), "h": [[h_[0], RES.index(h_[1]) if h_[1] else None, h_[2], ITYPES.index(h_[3])] + h_[4:5] for h_ in x.in_hist[:8]]}
         if p["la"] != p["la"] or p["lo"] != p["lo"]:
             nan_keys["no coordinates (skipped)"] += 1
             continue
@@ -1665,7 +1668,7 @@ for i, x in o.iterrows():
         SP["hon"].append([i, int(round(x.s_icon * 10)), hon_flags(x), MI_LEVEL.get(x.michelin, 0) if isinstance(x.michelin, str) else 0,
                           1 if x.green_star else 0])
     if isinstance(x.in_res, str):
-        SP["insp"].append([i, RES.index(x.in_res), int(x.in_pts), x.in_date if isinstance(x.in_date, str) else None, int(x.in_n), int(x.in_rr), int(x.in_cl),
+        SP["insp"].append([i, RES.index(x.in_res) if x.in_res else None, int(x.in_pts), x.in_date if isinstance(x.in_date, str) else None, int(x.in_n), int(x.in_rr), int(x.in_cl),
                            ["aus", "elp", "arl"].index(x.in_jur)])
     for c, v in vals.items():
         if c in SCALE:

@@ -205,7 +205,7 @@ class P:
         self.al = r.get("al")           # reported alcohol sales, $K over the header's 12 months
         ins = r.get("in")
         self.ins = ins if isinstance(ins, dict) and ins.get("d") else None
-        self.band = RESULTS[self.ins["b"]] if self.ins and 0 <= self.ins.get("b", -1) < len(RESULTS) else None
+        self.band = RESULTS[self.ins["b"]] if self.ins and isinstance(self.ins.get("b"), int) and 0 <= self.ins["b"] < len(RESULTS) else None
         self.ins_city = self.ins["j"] if self.ins else None
 
     def featured_key(self):
@@ -390,7 +390,7 @@ CSS = """
   td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
   .tbl { overflow-x: auto; }
   .res { display: inline-block; font: 800 12px/1.4 -apple-system, system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; padding: 2px 6px; border-radius: 6px; }
-  .res-ok { background: #ddefe3; color: #0e5a2b; } .res-mid { background: #ffe9c2; color: #6b3a00; } .res-low { background: #f9d5db; color: #7a0019; }
+  .res-ok { background: #ddefe3; color: #0e5a2b; } .res-mid { background: #ffe9c2; color: #6b3a00; } .res-low { background: #f9d5db; color: #7a0019; } .res-x { background: #ece7df; color: #3d3a35; }
   .groups { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 12px; }
   .groups > li { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 14px 16px; }
   .groups ul { margin: 8px 0 0; padding-left: 20px; color: var(--ink2); font-size: 15px; }
@@ -901,10 +901,12 @@ BAND_CLS = {"Green": "ok", "Passing": "ok", "A": "ok", "B": "ok", "Yellow": "mid
 city_cards = []
 SCALE = ["Austin Public Health scores each inspection out of 100 under the Texas Food Establishment Rules, and its open data sorts every score into a band: Green for 90 and above, Yellow for 70 to 89, and Red below 70. The data covers the last three years.",
          "The City of El Paso scores inspections out of 100 for the city and the county towns it inspects. In the city's words, a score of 70 or above is passing, a score of 60 or below starts a closure, and a violation that poses an imminent threat to public health can close a place whatever the score. The city calls its online scores a summary; full reports are by open-records request.",
-         "The City of Arlington scores inspections out of 100 and gives each establishment a letter grade it must post: A for 91 to 100, B for 81 to 90, C for 71 to 80, and F below 70. Its open data has each establishment's latest inspection."]
+         "The City of Arlington scores inspections out of 100 and gives each establishment a letter grade it must post. Its open data gives each score without a letter, so the letters here follow the ranges the city publishes: A for 91 to 100, B for 81 to 90, C for 71 to 80, and F below 70. A score of exactly 70 is in none of them, so it is shown as the score alone, with the city's own result for that visit. The open data has each establishment's latest inspection."]
 for j in range(3):
     bn = BAND_N[j]
     lis = "".join(f'<li><span class="res res-{BAND_CLS[b]}">{e(b)}</span> {plural(bn.get(b, 0), "place")}</li>' for b in BANDS[j])
+    if bn.get(None):    # a score in none of the city's ranges (Arlington's exactly 70): shown with no letter
+        lis += f'<li><span class="res res-x">No letter</span> {plural(bn[None], "place")} with a score of 70</li>'
     city_cards.append(f'<li><h3>{INS_CITY[j]}</h3><p>{e(SCALE[j])}</p><ul>{lis}</ul><p class="count">{plural(len(INS_BY_CITY[j]), "place")} in our data, latest score through {e(INS_DATES[j])}. <a href="{e(INS_URL[j])}" rel="noopener">The city\'s records</a>.</p></li>')
 body = f"""{nav}
   <main id="main">
@@ -915,7 +917,7 @@ body = f"""{nav}
   </section>
   <section id="groups">
     <h2>Three cities, three scales</h2>
-    <p class="sub">All three score out of 100, higher is better, and each has its own way of reading the number. We show each score with the city's own band, as the city published it, and compute no grade of our own.</p>
+    <p class="sub">All three score out of 100, higher is better, and each has its own way of reading the number. We show each score as the city published it, with Austin's and El Paso's own bands and, for Arlington, the letter its published ranges give, and compute no grade of our own.</p>
     <ul class="groups">{"".join(city_cards)}</ul>
     <p>One inspection is a snapshot of one day, and conditions can change quickly. We don't list places by their scores here; the web search can sort a list by each city's latest score, as published.</p>
   </section>
@@ -1064,7 +1066,7 @@ for c in CITY_PAGES:
     if info["n_ins"]:
         ig = info["insp"]
         jj = Counter(p.ins_city for p in INS_L if p.city == c).most_common(1)[0][0]
-        ins_bits = join_words([f"{plural(n, 'place')} {b}" for b, n in sorted(ig.items(), key=lambda x: -x[1])])
+        ins_bits = join_words([f"{plural(n, 'place')} {b or 'with a score and no letter'}" for b, n in sorted(ig.items(), key=lambda x: -x[1])])
         parts.append(f'<section id="inspections" aria-labelledby="h-inspections"><h2 id="h-inspections">Inspections in {e(c)}</h2><p class="sub">{e(INS_AGENCY[jj][0].upper() + INS_AGENCY[jj][1:])} publishes an inspection score for {plural(info["n_ins"], "place")} we list in {e(c)}. At their latest inspection, by the city\'s own bands: {e(ins_bits)}. Texas has no statewide grade, and we add none. Records through {e(INS_DATES[jj])}. Each place\'s scores are in the <a href="/explore/#g=inspections&amp;town={e(urllib.parse.quote(c))}">web search</a>; what the scores mean: <a href="/{INS_PATH}">Texas restaurant inspections, explained</a>.</p></section>')
     if info["cuis"]:
         rows = "".join(f'<tr><td>{e(k)}</td><td class="n">{n:,}</td></tr>' for k, n in info["cuis"])
